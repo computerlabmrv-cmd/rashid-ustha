@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'ÉTOILE D'OR | Haute Cuisine & Luxury Fine Dining</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       01. CORE DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-dark: #050505;
+      --bg-card: rgba(18, 18, 20, 0.65);
+      --bg-glass: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(212, 175, 55, 0.25);
+      --glass-shine: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 100%);
+      
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA7C11;
+      --champagne: #F7E7CE;
+      --rose-gold: #B76E79;
+      
+      --text-main: #F5F5F7;
+      --text-muted: #A1A1A6;
+      --text-gold: #E5C158;
+      
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'Montserrat', sans-serif;
+      --font-accent: 'Playfair Display', serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-luxury: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+      --glow-gold: 0 0 20px rgba(212, 175, 55, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+      line-height: 1.6;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-primary);
+    }
+
+    /* ==========================================================================
+       02. CUSTOM LUXURY CURSOR
+       ========================================================================== */
+    .cursor-dot, .cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease-out;
+    }
+
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold-primary);
+      box-shadow: 0 0 10px var(--gold-primary);
+    }
+
+    .cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--gold-primary);
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+    }
+
+    body.hovering .cursor-ring {
+      width: 60px;
+      height: 60px;
+      background: rgba(212, 175, 55, 0.08);
+      border-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       03. PRELOADER
+       ========================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .loader-logo {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      letter-spacing: 6px;
+      color: var(--gold-primary);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      box-shadow: 0 0 10px var(--gold-primary);
+      transition: width 0.2s ease;
+    }
+
+    .loader-text {
+      margin-top: 15px;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       04. NAVIGATION BAR
+       ========================================================================== */
+    .nav-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 60px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition-smooth);
+      background: rgba(5, 5, 5, 0.4);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .nav-header.scrolled {
+      padding: 15px 60px;
+      background: rgba(5, 5, 5, 0.9);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .brand-logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      text-decoration: none;
+      letter-spacing: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo i {
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--gold-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      background: var(--gold-primary);
+      color: #000;
+      box-shadow: var(--glow-gold);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--gold-dark);
+      color: #fff;
+      font-size: 0.65rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #000;
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+    }
+
+    /* ==========================================================================
+       05. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      overflow: hidden;
+    }
+
+    #canvas-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--gold-primary);
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 4.5rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--gold-light) 60%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+      line-height: 1.1;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-bottom: 40px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 12px 28px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    /* ==========================================================================
+       06. SECTION LAYOUT & CATEGORIES FILTER
+       ========================================================================== */
+    .section-padding {
+      padding: 120px 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      font-family: var(--font-accent);
+      color: var(--gold-primary);
+      font-size: 1.2rem;
+      font-style: italic;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--text-main);
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      margin: 20px auto;
+    }
+
+    /* Categories Horizontal Scroll / Nav */
+    .categories-wrapper {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dark) transparent;
+    }
+
+    .category-chip {
+      padding: 10px 24px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      border-radius: 30px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-chip.active, .category-chip:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    /* ==========================================================================
+       07. FOOD CARDS GRID & LUXURY CARD DESIGN
+       ========================================================================== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .food-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      position: relative;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-luxury);
+    }
+
+    .food-img-container {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+
+    .food-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .food-card:hover .food-img {
+      transform: scale(1.08);
+    }
+
+    .badge-container {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-tag {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      backdrop-filter: blur(5px);
+    }
+
+    .badge-michelin {
+      background: rgba(212, 175, 55, 0.85);
+      color: #000;
+    }
+
+    .badge-veg {
+      background: rgba(46, 204, 113, 0.85);
+      color: #fff;
+    }
+
+    .badge-nonveg {
+      background: rgba(231, 76, 60, 0.85);
+      color: #fff;
+    }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .wishlist-btn:hover, .wishlist-btn.active {
+      color: #e74c3c;
+      border-color: #e74c3c;
+      background: rgba(231, 76, 60, 0.2);
+    }
+
+    .food-content {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .food-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .food-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .food-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .food-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .food-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .meta-item i {
+      color: var(--gold-primary);
+    }
+
+    .card-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border-radius: 4px;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+
+    /* ==========================================================================
+       08. RESERVATION & AI SOMMELIER SECTIONS
+       ========================================================================== */
+    .reservation-section {
+      background: linear-gradient(180deg, rgba(5,5,5,0.8), rgba(15,15,20,0.95)), url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+      position: relative;
+    }
+
+    .booking-form {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(10, 10, 12, 0.8);
+      border: 1px solid var(--glass-border);
+      padding: 40px;
+      border-radius: 12px;
+      backdrop-filter: blur(20px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 15px;
+      color: #fff;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    /* AI Sommelier Box */
+    .ai-sommelier-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 40px;
+      max-width: 900px;
+      margin: 40px auto 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      backdrop-filter: blur(15px);
+    }
+
+    .ai-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-primary);
+      padding: 5px;
+      box-shadow: var(--glow-gold);
+    }
+
+    .ai-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       09. CART & MODALS
+       ========================================================================== */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 420px;
+      height: 100vh;
+      background: rgba(10, 10, 12, 0.96);
+      backdrop-filter: blur(25px);
+      z-index: 10001;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+      border-left: 1px solid var(--glass-border);
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-header h3 {
+      font-family: var(--font-heading);
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .close-btn:hover {
+      color: var(--gold-primary);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 20px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cart-item-price {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+    }
+
+    .cart-footer {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(18, 18, 20, 0.95);
+      border: 1px solid var(--gold-primary);
+      color: #fff;
+      padding: 15px 25px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-luxury);
+      z-index: 10002;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    footer {
+      background: #020202;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 80px 60px 30px 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      color: var(--gold-primary);
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-primary);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Responsive Design Adjustments */
+    @media (max-width: 992px) {
+      .nav-header { padding: 20px 30px; }
+      .hero-title { font-size: 3rem; }
+      .section-padding { padding: 80px 30px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .ai-sommelier-card { flex-direction: column; text-align: center; }
+      .cart-drawer { width: 100%; right: -100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <div id="preloader">
+    <div class="loader-logo">L'Étoile d'Or</div>
+    <div class="loader-bar">
+      <div class="loader-progress" id="loader-progress"></div>
+    </div>
+    <div class="loader-text" id="loader-text">Crafting Culinary Excellence...</div>
+  </div>
+
+  <header class="nav-header" id="navbar">
+    <a href="#" class="brand-logo">
+      <i class="fa-solid fa-crown"></i> L'ÉTOILE D'OR
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#sommelier">AI Sommelier</a></li>
+      <li><a href="#reservation">Reservations</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="cart-toggle-btn" aria-label="Shopping Cart">
+        <i class="fa-solid fa-utensils"></i>
+        <span class="badge-count" id="cart-badge">0</span>
+      </button>
+      <button class="btn-gold" onclick="scrollToReservation()">Reserve Table</button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <canvas id="canvas-bg"></canvas>
+    <div class="hero-content">
+      <span class="hero-subtitle">Michelin Three-Star Fine Dining</span>
+      <h1 class="hero-title">Symphony Of Flavors</h1>
+      <p class="hero-desc">An extraordinary gastronomic journey where rare global ingredients meet avant-garde culinary artistry in an atmosphere of refined elegance.</p>
+      <div class="hero-buttons">
+        <button class="btn-gold" onclick="scrollToMenu()">Explore Tasting Menu</button>
+        <button class="btn-outline" onclick="scrollToReservation()">Book An Experience</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding" id="menu">
+    <div class="section-header">
+      <span class="section-tag">Haute Cuisine Collections</span>
+      <h2 class="section-title">The Culinary Gallery</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="categories-wrapper" id="categories-container">
+      <button class="category-chip active" data-category="all"><i class="fa-solid fa-star"></i> All Offerings</button>
+      <button class="category-chip" data-category="michelin"><i class="fa-solid fa-award"></i> Michelin Signature</button>
+      <button class="category-chip" data-category="french"><i class="fa-solid fa-wine-glass"></i> French Fine Dining</button>
+      <button class="category-chip" data-category="japanese"><i class="fa-solid fa-fish"></i> Japanese Omakase</button>
+
+      <button class="category-chip" data-category="indian"><i class="fa-solid fa-pepper-hot"></i> Royal Indian</button>
+      <button class="category-chip" data-category="kerala"><i class="fa-solid fa-leaf"></i> Kerala Heritage</button>
+      <button class="category-chip" data-category="caviar"><i class="fa-solid fa-gem"></i> Caviar & Truffle</button>
+      <button class="category-chip" data-category="desserts"><i class="fa-solid fa-ice-cream"></i> Diamond Desserts</button>
+      <button class="category-chip" data-category="vegan"><i class="fa-solid fa-seedling"></i> Plant-Based Luxury</button>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      </div>
+  </section>
+
+  <section class="section-padding" id="sommelier" style="background: rgba(10, 10, 15, 0.5);">
+    <div class="section-header">
+      <span class="section-tag">Intelligent Gastronomy</span>
+      <h2 class="section-title">AI Wine & Menu Sommelier</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ai-sommelier-card">
+      <div class="ai-avatar">
+        <img src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?auto=format&fit=crop&w=300&q=80" alt="AI Sommelier">
+      </div>
+      <div style="flex: 1;">
+        <h3 style="font-family: var(--font-heading); color: var(--gold-primary); margin-bottom: 10px; font-size: 1.4rem;">Curate Your Personal Pairings</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Select your mood or flavor preference and let our virtual sommelier recommend the ultimate wine vintage and tasting course for tonight.</p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+          <button class="btn-outline" onclick="recommendPairing('Vintage Red & Wagyu')"><i class="fa-solid fa-wine-bottle"></i> Bold & Smoky</button>
+          <button class="btn-outline" onclick="recommendPairing('Champagne & Caviar')"><i class="fa-solid fa-sparkles"></i> Crisp & Sparkling</button>
+          <button class="btn-outline" onclick="recommendPairing('Sake & Omakase')"><i class="fa-solid fa-bowl-food"></i> Delicate Umami</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding reservation-section" id="reservation">
+    <div class="section-header">
+      <span class="section-tag">Reserve Your Experience</span>
+      <h2 class="section-title">Table Reservation</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="booking-form">
+      <form id="reservation-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" placeholder="Lord / Lady / Guest Name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="guest@luxury.com" required>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select class="form-control">
+              <option>18:00 - Early Dinner</option>
+              <option>20:00 - Prime Evening</option>
+              <option>22:00 - Late Tasting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <select class="form-control">
+              <option>2 Guests (Intimate Dining)</option>
+              <option>4 Guests (Chef's Table)</option>
+              <option>8+ Guests (VIP Private Suite)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Seating Preference</label>
+            <select class="form-control">
+              <option>Main Dining Hall</option>
+              <option>Panoramic Skyline View</option>
+              <option>Private Chef's Counter</option>
+              <option>Garden Glasshouse</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-gold" style="width: 100%; padding: 16px;">Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 15px;">
+          <i class="fa-solid fa-crown"></i> L'ÉTOILE D'OR
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">Where culinary mastery meets unparalleled luxury. A Michelin star destination for royalty and fine dining connoisseurs.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Grand Entrance</a></li>
+          <li><a href="#menu">Tasting Menu</a></li>
+          <li><a href="#sommelier">AI Sommelier</a></li>
+          <li><a href="#reservation">Private Dining</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Global Locations</h4>
+        <ul class="footer-links">
+          <li><a href="#">Paris - 15 Place Vendôme</a></li>
+          <li><a href="#">Tokyo - Ginza 6-Chome</a></li>
+          <li><a href="#">Dubai - Burj Crown Tower</a></li>
+          <li><a href="#">New York - 5th Avenue</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div style="display: flex; gap: 15px; margin-top: 15px;">
+          <a href="#" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 L'Étoile d'Or Haute Cuisine. All Rights Reserved. Crafted for Extraordinary Experiences.</p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Selection</h3>
+      <button class="close-btn" id="cart-close-btn">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cart-total-price">$0.00</span>
+      </div>
+      <button class="btn-gold" style="width: 100%;" onclick="checkout()">Proceed to Royal Checkout</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check" style="color: var(--gold-primary);"></i>
+    <span id="toast-msg">Item added to selection</span>
+  </div>
+
+  <script>
+    /* --------------------------------------------------------------------------
+       Data Store: Sample High-End Food Cards Database
+       -------------------------------------------------------------------------- */
+    const foodDatabase = [
+      {
+        id: '1',
+        title: 'Golden Osetra Caviar Tartlet',
+        category: 'michelin',
+        price: 320,
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80',
+        badge: 'Michelin Star',
+        badgeType: 'badge-michelin',
+        desc: 'Imperiale Osetra Caviar, 24k gold leaf, creme fraiche, delicate buckwheat tart.',
+        prep: '15 mins',
+        calories: '210 kcal'
+      },
+      {
+        id: '2',
+        title: 'A5 Miyazaki Wagyu Tenderloin',
+        category: 'michelin',
+        price: 480,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+        badge: 'Chef Special',
+        badgeType: 'badge-nonveg',
+        desc: 'Seared Japanese Wagyu, smoked black garlic reduction, caramelized shallot jus.',
+        prep: '25 mins',
+        calories: '650 kcal'
+      },
+      {
+        id: '3',
+        title: 'Truffle Lobster Thermidor',
+        category: 'french',
+        price: 290,
+        image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80',
+        badge: 'French Classic',
+        badgeType: 'badge-michelin',
+        desc: 'Brittany blue lobster, cognac cream, Gruyère crust, shaved black Perigord truffle.',
+        prep: '20 mins',
+        calories: '520 kcal'
+      },
+      {
+        id: '4',
+        title: 'Kyoto Grand Omakase Platter',
+        category: 'japanese',
+        price: 350,
+        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80',
+        badge: 'Chef Omakase',
+        badgeType: 'badge-michelin',
+        desc: 'Bluefin Otoro, Uni from Hokkaido, Shima Aji, cured Japanese pickled radish.',
+        prep: '10 mins',
+        calories: '380 kcal'
+      },
+      {
+        id: '5',
+        title: '24K Gold Saffron Biryani',
+        category: 'indian',
+        price: 210,
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
+        badge: 'Royal Feast',
+        badgeType: 'badge-michelin',
+        desc: 'Aged basmati rice, slow-cooked lamb shanks, Kashmiri saffron, edible gold leaf.',
+        prep: '30 mins',
+        calories: '740 kcal'
+      },
+      {
+        id: '6',
+        title: 'Kerala Black Gold Pepper Crab',
+        category: 'kerala',
+        price: 195,
+        image: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=600&q=80',
+        badge: 'Heritage Dish',
+        badgeType: 'badge-nonveg',
+        desc: 'Mud crab infused with tellicherry black pepper, roasted coconut ghee, curry leaves.',
+        prep: '25 mins',
+        calories: '490 kcal'
+      },
+      {
+        id: '7',
+        title: 'Perigord Black Truffle Risotto',
+        category: 'vegan',
+        price: 180,
+        image: 'https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=600&q=80',
+        badge: 'Plant Based',
+        badgeType: 'badge-veg',
+        desc: 'Acquerello carnaroli rice, cashew emulsion, winter black truffle, herb butter.',
+        prep: '20 mins',
+        calories: '410 kcal'
+      },
+      {
+        id: '8',
+        title: 'The Diamond Sphere Dessert',
+        category: 'desserts',
+        price: 150,
+        image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
+        badge: 'Signature Dessert',
+        badgeType: 'badge-michelin',
+        desc: 'Valrhona dark chocolate globe, passionfruit caviar, warm hazelnut praline pour.',
+        prep: '15 mins',
+        calories: '320 kcal'
+      }
+    ];
+
+    let cart = [];
+
+    /* --------------------------------------------------------------------------
+       Preloader Execution
+       -------------------------------------------------------------------------- */
+    window.addEventListener('load', () => {
+      const progress = document.getElementById('loader-progress');
+      const preloader = document.getElementById('preloader');
+      
+      let width = 0;
+      const interval = setInterval(() => {
+        width += 20;
+        progress.style.width = width + '%';
+        if (width >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            preloader.style.opacity = '0';
+            preloader.style.visibility = 'hidden';
+          }, 300);
+        }
+      }, 100);
+    });
+
+    /* --------------------------------------------------------------------------
+       Custom Cursor Handling
+       -------------------------------------------------------------------------- */
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+
+    document.addEventListener('mousemove', (e) => {
+      cursorDot.style.left = `${e.clientX}px`;
+      cursorDot.style.top = `${e.clientY}px`;
+      
+      cursorRing.animate({
+        left: `${e.clientX}px`,
+        top: `${e.clientY}px`
+      }, { duration: 400, fill: "forwards" });
+    });
+
+    // Add hover scale effect to interactive elements
+    document.querySelectorAll('button, a, .food-card, .category-chip').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+
+    /* --------------------------------------------------------------------------
+       Navbar Scroll Dynamics
+       -------------------------------------------------------------------------- */
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    /* --------------------------------------------------------------------------
+       Render Food Cards
+       -------------------------------------------------------------------------- */
+    function renderMenu(filterCategory = 'all') {
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = '';
+
+      const filtered = filterCategory === 'all' 
+        ? foodDatabase 
+        : foodDatabase.filter(item => item.category === filterCategory);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'food-card';
+        card.innerHTML = `
+          <div class="food-img-container">
+            <img src="${item.image}" alt="${item.title}" class="food-img">
+            <div class="badge-container">
+              <span class="badge-tag ${item.badgeType}">${item.badge}</span>
+            </div>
+            <button class="wishlist-btn" onclick="toggleWishlist(this)"><i class="fa-regular fa-heart"></i></button>
+          </div>
+          <div class="food-content">
+            <div class="food-title-row">
+              <h3 class="food-title">${item.title}</h3>
+              <span class="food-price">$${item.price}</span>
+            </div>
+            <p class="food-desc">${item.desc}</p>
+            <div class="food-meta">
+              <span class="meta-item"><i class="fa-regular fa-clock"></i> ${item.prep}</span>
+              <span class="meta-item"><i class="fa-solid fa-fire"></i> ${item.calories}</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-add-cart" onclick="addToCart('${item.id}')">Add to Order</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Category Filter Handler
+    document.querySelectorAll('.category-chip').forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        renderMenu(e.currentTarget.dataset.category);
+      });
+    });
+
+    /* --------------------------------------------------------------------------
+       Shopping Cart Logic
+       -------------------------------------------------------------------------- */
+    const cartDrawer = document.getElementById('cart-drawer');
+    const overlay = document.getElementById('overlay');
+    const cartToggleBtn = document.getElementById('cart-toggle-btn');
+    const cartCloseBtn = document.getElementById('cart-close-btn');
+
+    cartToggleBtn.addEventListener('click', toggleCart);
+    cartCloseBtn.addEventListener('click', toggleCart);
+    overlay.addEventListener('click', toggleCart);
+
+    function toggleCart() {
+      cartDrawer.classList.toggle('open');
+      overlay.classList.toggle('active');
+    }
+
+    function addToCart(id) {
+      const item = foodDatabase.find(f => f.id === id);
+      cart.push(item);
+      updateCartUI();
+      showToast(`Added "${item.title}" to selection`);
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-badge').innerText = cart.length;
+      const cartItemsContainer = document.getElementById('cart-items');
+      cartItemsContainer.innerHTML = '';
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <img src="${item.image}" class="cart-item-img" alt="${item.title}">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-price">$${item.price}</div>
+          </div>
+          <button class="close-btn" style="font-size: 1rem;" onclick="removeFromCart(${index})">&times;</button>
+        `;
+        cartItemsContainer.appendChild(itemEl);
+      });
+
+      document.getElementById('cart-total-price').innerText = `$${total.toFixed(2)}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function toggleWishlist(btn) {
+      btn.classList.toggle('active');
+      const icon = btn.querySelector('i');
+      if(btn.classList.contains('active')) {
+        icon.className = 'fa-solid fa-heart';
+        showToast('Saved to your favorites');
+      } else {
+        icon.className = 'fa-regular fa-heart';
+      }
+    }
+
+    function checkout() {
+      if(cart.length === 0) {
+        alert('Your cart is empty');
+        return;
+      }
+      alert('Thank you for your order! Our concierge will arrange your dining experience.');
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    function recommendPairing(type) {
+      showToast(`AI Sommelier Selected: ${type}`);
+    }
+
+    function scrollToMenu() {
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToReservation() {
+      document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Reservation Form Submit Handling
+    document.getElementById('reservation-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Your reservation request has been confirmed. Our VIP host will contact you shortly.');
+      e.target.reset();
+    });
+
+    /* --------------------------------------------------------------------------
+       Background Canvas Particle System Animation
+       -------------------------------------------------------------------------- */
+    const canvas = document.getElementById('canvas-bg');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const particles = [];
+    for (let i = 0; i < 50; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2 + 0.5,
+        alpha: Math.random(),
+        speedY: Math.random() * 0.5 + 0.1
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+        ctx.fill();
+
+        p.y -= p.speedY;
+        if (p.y < 0) {
+          p.y = canvas.height;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    // Initialize Menu and Particles
+    renderMenu();
+    animateParticles();
+  </script>
+</body>
+</html>
